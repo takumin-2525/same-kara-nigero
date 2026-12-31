@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>サメから にげろ！</title>
+    <meta name="description" content="オールを こいで サメから にげろ！ ブラウザで すぐ あそべる ボートの ゲーム" />
+    <meta name="theme-color" content="#1673cf" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="サメから にげろ" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+  </head>
+  <body data-mode="ready">
+    <canvas id="c" aria-label="うみの うえを ボートで にげる ゲーム"></canvas>
+
+    <div class="hud" aria-hidden="true">
+      <div class="dist"><b id="m">0</b><span>メートル</span></div>
+      <div class="track">
+        <svg class="t-fin" id="fin" viewBox="0 0 40 30"><path d="M4 27C8 14 17 5 32 2c-3 8-2 17 4 25z" /></svg>
+        <svg class="t-boat" viewBox="0 0 48 32"><circle cx="24" cy="8" r="6.4" fill="#ffd21f" /><path d="M2 14h44c-2 10-8 15-14 15H16C10 29 4 24 2 14z" fill="#fff" /></svg>
+      </div>
+      <div class="bag" id="bag"></div>
+    </div>
+    <div class="best" id="best" hidden>さいこう<b id="bestN">0</b><span>メートル</span></div>
+    <button class="snd" id="snd" type="button" aria-label="おと">
+      <svg viewBox="0 0 48 48"><path class="sp" d="M8 18h8l11-9v30l-11-9H8z" /><path class="wv" d="M33 16c5 4 5 12 0 16M37.500 10.500c9 7 9 20 0 27" /><path class="mu" d="M34 18l10 12M44 18L34 30" /></svg>
+    </button>
+
+    <div class="pop" id="pop" role="status"></div>
+
+    <h1 class="title" id="title">
+      <span class="l1"><i class="same">サメ</i>から</span>
+      <span class="l2">にげろ！</span>
+    </h1>
+
+    <div class="pad" id="padL"><div class="ring"></div><svg viewBox="0 0 64 64"><path d="M50 9L25 39" /><ellipse cx="19" cy="46" rx="7.500" ry="14" transform="rotate(40 19 46)" /></svg><em>ひだり</em><kbd>F</kbd></div>
+    <div class="pad" id="padR"><div class="ring"></div><svg viewBox="0 0 64 64"><path d="M14 9l25 30" /><ellipse cx="45" cy="46" rx="7.500" ry="14" transform="rotate(-40 45 46)" /></svg><em>みぎ</em><kbd>J</kbd></div>
+    <p class="hint" id="hint">おして<br />こいでね</p>
+
+    <div class="over" id="over">
+      <p class="o1">たべられちゃった！</p>
+      <p class="o2"><b id="oN">0</b><span>メートル にげたよ</span></p>
+      <p class="o3" id="oBest">さいこうきろく！</p>
+      <button id="again" type="button">もういっかい</button>
+    </div>
+    <div class="flash" id="flash"></div>
+    <noscript>この ゲームは JavaScript を オンに すると あそべます。</noscript>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

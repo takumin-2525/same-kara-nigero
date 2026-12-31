@@ -1,0 +1,537 @@
+:root {
+  --ink: #0d2b52;
+  --blue: #1f6fd1;
+  --red: #e8452f;
+  --yellow: #ffd21f;
+  --pad: clamp(96px, 27vmin, 168px);
+  --st: env(safe-area-inset-top, 0px);
+  --sb: env(safe-area-inset-bottom, 0px);
+  --sl: env(safe-area-inset-left, 0px);
+  --sr: env(safe-area-inset-right, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  background: #1673cf;
+  color: #fff;
+  font-family: 'Mochi', 'Hiragino Maru Gothic ProN', sans-serif;
+}
+
+#c {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 文字は海の上でも読めるように、紺のふちどりで統一 */
+.dist,
+.best,
+.pop,
+.hint,
+.title,
+.o1,
+.o2,
+.o3 {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.2em var(--ink);
+  stroke-linejoin: round;
+}
+
+/* ---- あそんでいる間の表示 ---- */
+.hud {
+  position: absolute;
+  top: calc(var(--st) + 10px);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+[data-mode='run'] .hud {
+  transition: opacity 0.2s 0.32s; /* タイトルが消えてから出す */
+}
+.dist {
+  display: flex;
+  align-items: baseline;
+  gap: 0.12em;
+  line-height: 1;
+}
+.dist b {
+  font-size: clamp(42px, 14vmin, 92px);
+  font-weight: 400;
+  -webkit-text-stroke-width: 0.15em;
+}
+.dist span {
+  font-size: clamp(15px, 3.8vmin, 24px);
+}
+.track {
+  position: relative;
+  width: clamp(170px, 44vmin, 300px);
+  height: 30px;
+  margin-top: 8px;
+}
+.track::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 21px;
+  border-top: 5px dotted #fff;
+  opacity: 0.85;
+}
+.track svg {
+  position: absolute;
+  bottom: 2px;
+  height: 27px;
+  width: 38px;
+  overflow: visible;
+}
+.track svg * {
+  stroke: var(--ink);
+  stroke-width: 3.4;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+.t-boat {
+  right: 0;
+}
+.t-fin {
+  left: 0;
+}
+.t-fin path {
+  fill: #7fb2d6;
+}
+[data-danger='1'] .t-fin path {
+  fill: #ff5a3d;
+}
+.bag {
+  display: flex;
+  gap: 6px;
+  height: 28px;
+  margin-top: 6px;
+}
+.bag svg {
+  height: 26px;
+  width: 42px;
+  animation: pin 0.3s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+@keyframes pin {
+  from {
+    transform: scale(0.2);
+  }
+}
+
+.best {
+  position: absolute;
+  top: calc(var(--st) + 16px);
+  left: calc(var(--sl) + 16px);
+  font-size: clamp(14px, 3.5vmin, 21px);
+  line-height: 1.2;
+}
+.best b {
+  font-weight: 400;
+  font-size: 1.35em;
+  margin: 0 0.15em 0 0.3em;
+}
+/* 縦画面は幅がないので2段にして、まん中のきょりと離す */
+@media (orientation: portrait), (max-height: 480px) {
+  .best b {
+    display: block;
+    margin: 0;
+    font-size: 1.7em;
+    line-height: 1.1;
+  }
+  .best span {
+    display: none;
+  }
+}
+.snd {
+  position: absolute;
+  top: calc(var(--st) + 10px);
+  right: calc(var(--sr) + 12px);
+  width: 50px;
+  height: 50px;
+  padding: 9px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.snd svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.snd .sp {
+  fill: #fff;
+}
+.snd .wv,
+.snd .mu {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4.4;
+  stroke-linecap: round;
+}
+.snd .mu,
+.snd.off .wv {
+  display: none;
+}
+.snd.off .mu {
+  display: inline;
+}
+
+.pop {
+  position: absolute;
+  top: calc(var(--st) + 164px + 3.5vmin);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: clamp(27px, 8.2vmin, 56px);
+  line-height: 1.15;
+  pointer-events: none;
+  opacity: 0;
+}
+.pop.go {
+  animation: pop 1.15s both;
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(-3deg);
+  }
+  14% {
+    opacity: 1;
+    transform: scale(1.12) rotate(-3deg);
+  }
+  24%,
+  74% {
+    opacity: 1;
+    transform: scale(1) rotate(-3deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) rotate(-3deg);
+  }
+}
+
+@media (max-width: 340px) {
+  .dist b {
+    font-size: 36px;
+  }
+  .best {
+    left: 10px;
+  }
+}
+
+/* ---- ボタン（オールの先と同じ色） ---- */
+.pad {
+  position: absolute;
+  bottom: calc(var(--sb) + clamp(16px, 4.5vmin, 40px));
+  width: var(--pad);
+  height: var(--pad);
+  border-radius: 50%;
+  border: 6px solid #fff;
+  box-shadow: 0 0 0 4px var(--ink), 0 7px 0 4px var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 0.05s, opacity 0.2s;
+}
+#padL {
+  left: calc(var(--sl) + clamp(16px, 4.5vmin, 44px));
+  background: var(--blue);
+}
+#padR {
+  right: calc(var(--sr) + clamp(16px, 4.5vmin, 44px));
+  background: var(--red);
+}
+.pad svg {
+  width: 46%;
+  height: 46%;
+}
+.pad svg path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6.500;
+  stroke-linecap: round;
+}
+.pad svg ellipse {
+  fill: #fff;
+}
+.pad em {
+  font-style: normal;
+  font-size: calc(var(--pad) * 0.165);
+  line-height: 1;
+  margin-top: 3%;
+}
+.pad kbd {
+  display: none;
+}
+.pad.on {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 4px var(--ink), 0 1px 0 4px var(--ink);
+}
+.ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 6px solid var(--yellow);
+  opacity: 0;
+}
+[data-mode='ready'] .ring {
+  animation: call 1.3s infinite;
+}
+[data-mode='ready'] #padR .ring {
+  animation-delay: 0.65s;
+}
+@keyframes call {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  80%,
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .pad kbd {
+    display: block;
+    position: absolute;
+    top: -20px;
+    padding: 5px 12px 4px;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--ink);
+    border: 4px solid var(--ink);
+    font: inherit;
+    font-size: 20px;
+    line-height: 1;
+  }
+}
+.hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--sb) + clamp(16px, 4.5vmin, 40px) + var(--pad) * 0.5);
+  transform: translateY(50%);
+  text-align: center;
+  font-size: clamp(18px, 5.2vmin, 34px);
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+/* ---- タイトル ---- */
+.title {
+  position: absolute;
+  top: calc(var(--st) + max(8.5vh, 66px));
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-weight: 400;
+  font-size: clamp(44px, 14.2vmin, 118px);
+  line-height: 1.02;
+  pointer-events: none;
+  -webkit-text-stroke-width: 0.17em;
+  transition: transform 0.35s cubic-bezier(0.5, 0, 0.9, 0.4), opacity 0.3s;
+}
+.title span {
+  display: block;
+}
+.title .same {
+  font-style: normal;
+  font-size: 1.62em;
+  letter-spacing: -0.02em;
+  margin-right: 0.06em;
+  color: var(--yellow);
+}
+.title .l2 {
+  font-size: 1.12em;
+}
+
+/* ---- けっか ---- */
+.over {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--st) + max(7vh, 68px)) 12px calc(var(--sb) + 5vh);
+  text-align: center;
+  pointer-events: none;
+}
+.o1 {
+  font-size: clamp(31px, 9.2vmin, 74px);
+  line-height: 1.1;
+}
+.o2 {
+  margin-top: 0.12em;
+  font-size: clamp(18px, 5.2vmin, 36px);
+  line-height: 1;
+}
+.o2 b {
+  font-weight: 400;
+  font-size: 3.5em;
+  color: var(--yellow);
+  -webkit-text-stroke-width: 0.13em;
+  margin-right: 0.06em;
+}
+.o3 {
+  margin-top: 0.35em;
+  font-size: clamp(22px, 6.4vmin, 44px);
+  color: #ff8f7d;
+}
+.o3[hidden] {
+  display: none;
+}
+#again {
+  margin-top: auto;
+  padding: 0.52em 1.15em 0.48em;
+  font: inherit;
+  font-size: clamp(27px, 7.6vmin, 50px);
+  line-height: 1.1;
+  color: #fff;
+  background: var(--red);
+  border: 6px solid #fff;
+  border-radius: 999px;
+  box-shadow: 0 0 0 4px var(--ink), 0 8px 0 4px var(--ink);
+  cursor: pointer;
+  pointer-events: none;
+  touch-action: manipulation;
+}
+#again:active {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 4px var(--ink), 0 2px 0 4px var(--ink);
+}
+#again:focus-visible,
+.snd:focus-visible {
+  outline: 5px solid var(--yellow);
+  outline-offset: 5px;
+}
+
+/* ---- 場面ごとの出し入れ ---- */
+[data-mode='ready'] .hud,
+[data-mode='eaten'] .hud,
+[data-mode='result'] .hud {
+  opacity: 0;
+}
+[data-mode='eaten'] .pad,
+[data-mode='result'] .pad,
+[data-mode='eaten'] .best,
+[data-mode='result'] .best,
+body:not([data-mode='ready']) .hint {
+  opacity: 0;
+}
+body:not([data-mode='ready']) .title {
+  transform: translateY(-60vh);
+  opacity: 0;
+}
+.over > * {
+  opacity: 0;
+}
+[data-mode='result'] .over > * {
+  opacity: 1;
+  animation: drop 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+[data-mode='result'] .o2 {
+  animation-delay: 0.12s !important;
+}
+[data-mode='result'] .o3 {
+  animation-delay: 0.3s !important;
+}
+[data-mode='result'] #again {
+  animation-delay: 0.35s !important;
+  pointer-events: auto;
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-26px) scale(0.86);
+  }
+}
+/* けっか画面の「げふっ」は、上の文字とぶつからないようサメの横に出す */
+[data-mode='result'] .pop {
+  top: 39%;
+  left: 56%;
+  right: 0;
+}
+@media (orientation: landscape) {
+  .hint {
+    left: calc(var(--sl) + clamp(16px, 4.5vmin, 44px) + var(--pad) + 30px);
+    right: auto;
+    text-align: left;
+  }
+  [data-mode='result'] .pop {
+    top: 46%;
+    left: 60%;
+    right: 12%;
+  }
+}
+.flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+.flash.go {
+  animation: flash 0.38s;
+}
+@keyframes flash {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 横向きのスマホ: 高さがないので文字を小さく、ボタンと重ならないように */
+@media (max-height: 480px) and (orientation: landscape) {
+  .title {
+    top: calc(var(--st) + 10px);
+    font-size: 17vh;
+  }
+  .track {
+    margin-top: 3px;
+  }
+  .bag {
+    position: absolute;
+    top: 14px;
+    left: calc(50% + 116px);
+    margin: 0;
+  }
+  .pop {
+    top: calc(var(--st) + 112px);
+  }
+  .over {
+    padding-top: calc(var(--st) + 10px);
+    padding-bottom: calc(var(--sb) + 18px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    animation: none !important;
+  }
+}
